@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Forge — QR Code Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="box">
+    <header>
+      <span class="eyebrow">ENCODE ANYTHING</span>
+      <h1>QR Forge</h1>
+      <p class="sub">Turn a link, a message, contact details, or any text into a scannable code.</p>
+    </header>
+
+    <!-- Mode switcher: pick what kind of data you're encoding -->
+    <div id="modeTabs" role="tablist" aria-label="Data type">
+      <button class="tab active" data-mode="url" role="tab" aria-selected="true">Link</button>
+      <button class="tab" data-mode="text" role="tab" aria-selected="false">Text</button>
+      <button class="tab" data-mode="wifi" role="tab" aria-selected="false">Wi‑Fi</button>
+      <button class="tab" data-mode="contact" role="tab" aria-selected="false">Contact</button>
+    </div>
+
+    <form id="qrForm">
+
+      <div class="field-group" data-panel="url">
+        <label for="urlInput">URL</label>
+        <input type="text" id="urlInput" placeholder="https://example.com" autocomplete="off">
+      </div>
+
+      <div class="field-group" data-panel="text" hidden>
+        <label for="textInput">Message</label>
+        <textarea id="textInput" rows="3" placeholder="Type anything — a note, an address, a quote…"></textarea>
+      </div>
+
+      <div class="field-group" data-panel="wifi" hidden>
+        <label for="wifiSsid">Network name (SSID)</label>
+        <input type="text" id="wifiSsid" placeholder="My Home WiFi" autocomplete="off">
+        <label for="wifiPassword">Password</label>
+        <input type="text" id="wifiPassword" placeholder="••••••••" autocomplete="off">
+        <label for="wifiEncryption">Security</label>
+        <select id="wifiEncryption">
+          <option value="WPA">WPA / WPA2</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">None (open network)</option>
+        </select>
+      </div>
+
+      <div class="field-group" data-panel="contact" hidden>
+        <label for="contactName">Full name</label>
+        <input type="text" id="contactName" placeholder="Jane Doe" autocomplete="off">
+        <label for="contactPhone">Phone</label>
+        <input type="text" id="contactPhone" placeholder="+91 98765 43210" autocomplete="off">
+        <label for="contactEmail">Email</label>
+        <input type="text" id="contactEmail" placeholder="jane@example.com" autocomplete="off">
+      </div>
+
+      <div class="row">
+        <label for="sizeRange">Size</label>
+        <input type="range" id="sizeRange" min="150" max="400" step="10" value="250">
+        <span id="sizeValue">250px</span>
+      </div>
+
+      <button type="submit" id="generateBtn">Generate QR</button>
+    </form>
+
+    <div id="result" hidden>
+      <div id="qrcode"></div>
+      <div class="actions">
+        <button type="button" id="downloadBtn">Download PNG</button>
+        <button type="button" id="resetBtn">Start over</button>
+      </div>
+    </div>
+
+    <p id="errorMsg" role="alert" hidden></p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
